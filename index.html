@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Happy Birthday Naura 🌷</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Gloock:ital@0;1&family=Outfit:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: #FDF0F4;
+  color: #3D1A27;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+:root {
+  --rose:      #E8A0B8;
+  --rose-deep: #C26880;
+  --plum:      #3D1A27;
+  --plum-mid:  #7A3D55;
+  --plum-light:#B87A94;
+}
+
+/* PROGRESS */
+#progress {
+  position:fixed;top:0;left:0;z-index:999;height:2.5px;width:0%;
+  background:linear-gradient(90deg,#E8A0B8,#C26880,#E8A0B8);
+  background-size:200%;animation:sg 3s linear infinite;transition:width .08s;
+}
+@keyframes sg{0%{background-position:0%}100%{background-position:200%}}
+
+#pcanvas{position:fixed;inset:0;z-index:0;pointer-events:none;width:100%;height:100%}
+
+/* ══ COVER ══ */
+#cover {
+  position:relative;z-index:1;min-height:100svh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:60px 28px 240px;
+  overflow:visible; /* no clipping */
+}
+.cover-bg{
+  position:absolute;inset:0;z-index:-1;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%,rgba(245,200,216,.55) 0%,transparent 70%),
+    radial-gradient(ellipse 60% 50% at 80% 80%,rgba(232,160,184,.3) 0%,transparent 60%),
+    #FDF0F4;
+}
+.cover-orb{position:absolute;border-radius:50%;filter:blur(60px);pointer-events:none}
+.orb-1{width:260px;height:260px;background:rgba(232,160,184,.2);top:-60px;right:-80px}
+.orb-2{width:200px;height:200px;background:rgba(245,200,216,.28);bottom:0;left:-60px}
+
+.cover-tag{
+  font-family:'Outfit',sans-serif;font-weight:200;font-size:.68rem;
+  letter-spacing:.45em;text-transform:uppercase;color:var(--plum-light);
+  margin-bottom:20px;opacity:0;animation:ri .9s .3s forwards;
+}
+.cover-heading{
+  font-family:'Gloock',serif;font-size:clamp(2rem,9vw,3rem);
+  color:var(--rose-deep);text-align:center;line-height:1.15;
+  opacity:0;animation:ri 1s .6s forwards;
+}
+.cover-name{
+  font-family:'Playfair Display',serif;font-style:italic;
+  font-size:clamp(1.8rem,8.5vw,2.7rem);
+  color:var(--plum);text-align:center;line-height:1.2;margin-top:8px;
+  opacity:0;animation:ri 1s .85s forwards;
+}
+.cover-date-pill{
+  margin-top:22px;padding:8px 20px;border-radius:40px;
+  border:1px solid rgba(194,104,128,.28);
+  background:rgba(255,255,255,.6);backdrop-filter:blur(12px);
+  font-family:'Outfit',sans-serif;font-size:.74rem;font-weight:300;
+  letter-spacing:.18em;color:var(--plum-mid);
+  opacity:0;animation:ri 1s 1.05s forwards;
+}
+
+/* Large tulip bed — inline in flow, not clipped */
+.cover-tulip-bed{
+  position:absolute;
+  bottom:0;
+  left:50%;
+  transform:translateX(-50%);
+  width:300px;
+  z-index:0;
+  opacity:0;
+  animation:ri 1.1s 1.3s forwards;
+  pointer-events:none;
+}
+
+.cover-tag,
+.cover-heading,
+.cover-name,
+.cover-date-pill,
+.cover-scroll{
+  position:relative;
+  z-index:2;
+}
+
+.cover-scroll{
+  margin-top:16px;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  opacity:0;animation:fi 1s 2.4s forwards;
+}
+.cover-scroll span{font-size:.6rem;letter-spacing:.35em;text-transform:uppercase;color:var(--plum-light)}
+.chevron{
+  width:15px;height:15px;
+  border-right:1.5px solid var(--rose);border-bottom:1.5px solid var(--rose);
+  transform:rotate(45deg);animation:bob 1.5s ease-in-out infinite;
+}
+
+.music-btn{
+  margin-top:18px;
+  padding:12px 22px;
+  border:none;
+  border-radius:999px;
+  background:rgba(255,255,255,.75);
+  backdrop-filter:blur(12px);
+  box-shadow:0 4px 20px rgba(194,104,128,.18);
+  color:var(--rose-deep);
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-family:'Outfit',sans-serif;
+  font-size:.75rem;
+  font-weight:300;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  transition:.3s;
+  opacity:0;
+  animation:fi 1s 2s forwards;
+  position:relative;
+  z-index:2;
+}
+.music-btn.playing{background:rgba(232,160,184,.18);}
+.music-icon{font-size:1rem;}
+.music-text{white-space:nowrap;}
+
+@keyframes bob{0%,100%{transform:rotate(45deg) translateY(0)}50%{transform:rotate(45deg) translateY(5px)}}
+
+/* ══ CARDS ══ */
+.para-section{
+  position:relative;z-index:1;
+  padding:28px 22px;display:flex;justify-content:center;
+}
+.card-wrap{width:100%;max-width:420px;position:relative}
+
+.garland-wrap{
+  position:absolute;inset:0;pointer-events:none;overflow:visible;z-index:10;
+}
+.garland-svg{position:absolute;top:0;left:0;overflow:visible;}
+
+.card{
+  position:relative;z-index:1;border-radius:20px;
+  padding:28px 26px;
+  opacity:0;transform:translateY(32px);
+  transition:opacity .75s ease,transform .75s ease;
+}
+.card.in{opacity:1;transform:translateY(0)}
+.card-a{
+  background:rgba(255,255,255,.8);backdrop-filter:blur(16px);
+  box-shadow:0 4px 40px rgba(194,104,128,.08),0 1px 8px rgba(194,104,128,.05);
+}
+.card-b{
+  background:linear-gradient(135deg,rgba(245,200,216,.3) 0%,rgba(255,255,255,.78) 100%);
+  backdrop-filter:blur(16px);
+  box-shadow:0 4px 40px rgba(194,104,128,.07);
+}
+
+/* JUSTIFIED TEXT */
+.card-text{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(.95rem,3.8vw,1.08rem);
+  line-height:1.95;color:var(--plum);font-weight:400;
+  text-align:justify;
+  hyphens:auto;
+  -webkit-hyphens:auto;
+  word-break:break-word;
+}
+
+/* ══ CLOSING ══ */
+#closing{
+  position:relative;z-index:1;min-height:100svh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:60px 28px 60px;text-align:center;overflow:visible;
+}
+.closing-bg{
+  position:absolute;inset:0;z-index:-1;
+  background:
+    radial-gradient(ellipse 90% 60% at 50% 100%,rgba(232,160,184,.4) 0%,transparent 70%),
+    radial-gradient(ellipse 70% 50% at 20% 20%,rgba(245,200,216,.3) 0%,transparent 60%),
+    #FDF0F4;
+}
+.closing-inner{
+  display:flex;flex-direction:column;align-items:center;gap:16px;
+  opacity:0;transform:translateY(28px);
+  transition:opacity .9s ease,transform .9s ease;
+}
+.closing-inner.in{opacity:1;transform:translateY(0)}
+.closing-label{font-family:'Outfit',sans-serif;font-weight:200;font-size:.65rem;letter-spacing:.5em;text-transform:uppercase;color:var(--plum-light)}
+.closing-big{font-family:'Gloock',serif;font-size:clamp(1.7rem,7.5vw,2.4rem);color:var(--rose-deep);line-height:1.2}
+.closing-quote{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(.9rem,3.5vw,1.05rem);color:var(--plum-mid);max-width:300px;line-height:1.8;text-align:center}
+.closing-divider{width:40px;height:1px;background:linear-gradient(90deg,transparent,var(--rose),transparent);margin:2px 0}
+.closing-by{font-family:'Outfit',sans-serif;font-weight:200;font-size:.68rem;letter-spacing:.35em;text-transform:uppercase;color:var(--plum-light)}
+.closing-name{font-family:'Gloock',serif;font-style:italic;font-size:clamp(1.3rem,5.5vw,1.7rem);color:var(--plum)}
+
+@keyframes ri{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.gap{height:8px}
+
+
+/* EXTRA FLOWER DECORATIONS */
+.floating-flower{
+  position:absolute;
+  opacity:.22;
+  filter:blur(.2px);
+  animation:floaty 10s ease-in-out infinite;
+  pointer-events:none;
+}
+
+.flower-a{top:8%;left:6%;transform:rotate(-12deg) scale(1.2);}
+.flower-b{top:18%;right:8%;transform:rotate(14deg) scale(1);}
+.flower-c{bottom:22%;left:10%;transform:rotate(-8deg) scale(1.4);}
+.flower-d{bottom:16%;right:7%;transform:rotate(18deg) scale(1.2);}
+.flower-e{top:45%;left:3%;transform:rotate(-20deg) scale(.9);}
+.flower-f{top:52%;right:2%;transform:rotate(15deg) scale(1);}
+
+@keyframes floaty{
+  0%,100%{transform:translateY(0px)}
+  50%{transform:translateY(-10px)}
+}
+
+</style>
+</head>
+<body>
+
+
+<div class="floating-flower flower-a">🌸</div>
+<div class="floating-flower flower-b">🌷</div>
+<div class="floating-flower flower-c">🌺</div>
+<div class="floating-flower flower-d">🌼</div>
+<div class="floating-flower flower-e">💮</div>
+<div class="floating-flower flower-f">🌹</div>
+
+<audio id="bg-music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div id="progress"></div>
+<canvas id="pcanvas"></canvas>
+
+<!-- ══ COVER ══ -->
+<section id="cover">
+  <div class="cover-bg"></div>
+  <div class="cover-orb orb-1"></div>
+  <div class="cover-orb orb-2"></div>
+
+  <p class="cover-tag">A Love Letter</p>
+  <h1 class="cover-heading">Happy 22nd Birthday</h1>
+  <h2 class="cover-name">Naura Hasna Kamal</h2>
+  <div class="cover-date-pill">2 June 2026</div>
+
+  <!-- Large tulip bed — fully visible, in layout flow -->
+  <div class="cover-tulip-bed" id="cover-tulip-bed"></div>
+
+  <button id="music-btn" class="music-btn">
+    <span class="music-icon">🎵</span>
+    <span class="music-text">Play Music</span>
+  </button>
+
+  <div class="cover-scroll">
+    <span>scroll</span>
+    <div class="chevron"></div>
+  </div>
+</section>
+
+<div class="gap"></div>
+<div id="cards-container"></div>
+<div class="gap"></div>
+
+<!-- ══ CLOSING ══ -->
+<section id="closing">
+  <div class="closing-bg"></div>
+  <div class="closing-inner" data-closing>
+    <div id="closing-tulip-top"></div>
+    <p class="closing-label">with love</p>
+    <h2 class="closing-big">Happy 22nd Birthday,<br>Sayang 🤍</h2>
+    <p class="closing-quote">Aku bangga sama kamu, aku bersyukur punya kamu, dan aku akan selalu mendoakan yang terbaik untukmu.</p>
+    <div class="closing-divider"></div>
+    <p class="closing-by">Made With Love</p>
+    <p class="closing-name">Banar Herjuna</p>
+    <div style="font-size:1.3rem;margin-top:4px">❤️</div>
+  </div>
+</section>
+
+<script>
+/* ═══════════════════════════════════════════════════
+   TULIP PARTS — coordinate system:
+   stem base at (0,0), flower grows UPWARD (negative Y)
+   ═══════════════════════════════════════════════════ */
+
+/* Full tulip from stem base, growing UP. stemH = stem height. */
+function drawTulip(stemH, p1='#FEE8F2', p2='#F5C8D8', p3='#FFF5FA', sColor='#8CB884', lColor='#9CC890') {
+  const h = stemH;
+  /* stem - gentle sinuous curve */
+  const stem = `M0,0 C${-h*.06},${-h*.25} ${h*.08},${-h*.55} ${-h*.03},${-h*.78} C${-h*.1},${-h*.9} 0,${-h} 0,${-h}`;
+
+  /* leaves - positioned at fractions of stem height */
+  const l1y = -h * 0.38;
+  const l2y = -h * 0.62;
+  const leaf1 = `M-2,${l1y} C-${h*.22},${l1y-h*.08} -${h*.26},${l1y-h*.22} -${h*.18},${l1y-h*.3} C-${h*.08},${l1y-h*.18} -2,${l1y-h*.05} -2,${l1y}Z`;
+  const leaf2 = `M2,${l2y} C${h*.22},${l2y-h*.08} ${h*.26},${l2y-h*.22} ${h*.18},${l2y-h*.3} C${h*.08},${l2y-h*.18} 2,${l2y-h*.05} 2,${l2y}Z`;
+
+  /* tulip head at top of stem */
+  const ty = -h;
+  const pw = h * 0.22;  /* petal half-width at base */
+  const ph = h * 0.42;  /* petal height */
+
+  /* sepal bumps */
+  const sepal = `M0,${ty} C-${pw*.5},${ty+h*.04} -${pw*.6},${ty+h*.06} 0,${ty+h*.05} C${pw*.6},${ty+h*.06} ${pw*.5},${ty+h*.04} 0,${ty}Z`;
+
+  /* back-left petal */
+  const bL = `M0,${ty} C-${pw*.9},${ty-h*.05} -${pw*1.4},${ty-h*.2} -${pw*1.1},${ty-h*.45} C-${pw*.9},${ty-h*.56} -${pw*.35},${ty-h*.5} 0,${ty-h*.36}Z`;
+  /* back-right petal */
+  const bR = `M0,${ty} C${pw*.9},${ty-h*.05} ${pw*1.4},${ty-h*.2} ${pw*1.1},${ty-h*.45} C${pw*.9},${ty-h*.56} ${pw*.35},${ty-h*.5} 0,${ty-h*.36}Z`;
+  /* front-left petal */
+  const fL = `M0,${ty} C-${pw},${ty-h*.04} -${pw*1.55},${ty-h*.22} -${pw*1.2},${ty-h*.5} C-${pw*.95},${ty-h*.64} -${pw*.4},${ty-h*.55} 0,${ty-h*.38}Z`;
+  /* front-right petal */
+  const fR = `M0,${ty} C${pw},${ty-h*.04} ${pw*1.55},${ty-h*.22} ${pw*1.2},${ty-h*.5} C${pw*.95},${ty-h*.64} ${pw*.4},${ty-h*.55} 0,${ty-h*.38}Z`;
+  /* center petal */
+  const cP = `M0,${ty} C-${pw*.55},${ty-h*.08} -${pw*.6},${ty-h*.35} -${pw*.3},${ty-h*.62} C-${pw*.1},${ty-h*.72} ${pw*.1},${ty-h*.72} ${pw*.3},${ty-h*.62} C${pw*.6},${ty-h*.35} ${pw*.55},${ty-h*.08} 0,${ty}Z`;
+  /* highlight */
+  const hl  = `M0,${ty-h*.08} C-${pw*.15},${ty-h*.28} -${pw*.12},${ty-h*.52} 0,${ty-h*.64} C${pw*.12},${ty-h*.52} ${pw*.15},${ty-h*.28} 0,${ty-h*.08}Z`;
+
+  return `
+    <path d="${stem}" stroke="${sColor}" stroke-width="${h*.028}" fill="none" stroke-linecap="round"/>
+    <path d="${leaf1}" fill="${lColor}" opacity=".82"/>
+    <path d="${leaf2}" fill="${lColor}" opacity=".78"/>
+    <path d="${sepal}" fill="${lColor}" opacity=".9"/>
+    <path d="${bL}" fill="${p1}" stroke="${p2}" stroke-width=".8" opacity=".85"/>
+    <path d="${bR}" fill="${p1}" stroke="${p2}" stroke-width=".8" opacity=".85"/>
+    <path d="${fL}" fill="${p2}" stroke="${p2}" stroke-width=".9"/>
+    <path d="${fR}" fill="${p2}" stroke="${p2}" stroke-width=".9"/>
+    <path d="${cP}" fill="${p3}" stroke="${p2}" stroke-width=".8"/>
+    <path d="${hl}" fill="white" opacity=".28"/>`;
+}
+
+/* Small accent flowers for scatter */
+const SMOL = {
+  cherry: (c='#FFB8D0') => {
+    const pts=[0,72,144,216,288].map(a=>`<path transform="rotate(${a})" d="M0,-1 Q-3,-3 -2,-8 Q0,-10 2,-8 Q3,-3 0,-1Z" fill="${c}" opacity=".88"/>`).join('');
+    return pts+`<circle r="2" fill="#FFD878"/><line x1="0" y1="1" x2="0" y2="7" stroke="#9CC090" stroke-width="1.2" stroke-linecap="round"/>`;
+  },
+  daisy: (c='#FFF9E0') => {
+    const pts=[0,45,90,135,180,225,270,315].map(a=>`<ellipse transform="rotate(${a})" cx="0" cy="-6" rx="1.6" ry="4" fill="${c}" opacity=".9"/>`).join('');
+    return pts+`<circle r="2.5" fill="#FFD060"/><line x1="0" y1="3" x2="0" y2="8" stroke="#9CC090" stroke-width="1.2" stroke-linecap="round"/>`;
+  },
+  rosebud: (o='#D4789A',i='#F5B8D0') => `
+    <path d="M0,0 Q-5,-2 -4,-9 Q-2,-13 0,-10 Q2,-13 4,-9 Q5,-2 0,0Z" fill="${o}"/>
+    <path d="M0,0 Q-2,-3 -1,-9 Q0,-11 1,-9 Q2,-3 0,0Z" fill="${i}" opacity=".85"/>
+    <line x1="0" y1="0" x2="0" y2="7" stroke="#9CC090" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M0,4 Q5,2 5,-1 Q2,2 0,4Z" fill="#9CC090" opacity=".8"/>`,
+  lavender: (c='#C8A0E0') => `
+    <ellipse cx="-3" cy="-8" rx="2" ry="3.2" fill="${c}" opacity=".82"/>
+    <ellipse cx="0" cy="-11" rx="2" ry="3.2" fill="${c}" opacity=".9"/>
+    <ellipse cx="3" cy="-8" rx="2" ry="3.2" fill="${c}" opacity=".82"/>
+    <line x1="0" y1="-4" x2="0" y2="7" stroke="#9CC090" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M0,1 Q-5,-1 -5,-4 Q-2,-1 0,1Z" fill="#9CC090" opacity=".7"/>`,
+  plum: (c='#DDB0E8') => {
+    const pts=[0,72,144,216,288].map(a=>`<ellipse transform="rotate(${a})" cx="0" cy="-5" rx="2.8" ry="4" fill="${c}" opacity=".8"/>`).join('');
+    return pts+`<circle r="2" fill="#FFE090"/><line x1="0" y1="2" x2="0" y2="8" stroke="#9CC090" stroke-width="1.2" stroke-linecap="round"/>`;
+  },
+  forget: (c='#A8C8F0') => {
+    const pts=[0,72,144,216,288].map(a=>`<ellipse transform="rotate(${a})" cx="0" cy="-3.5" rx="1.8" ry="2.8" fill="${c}" opacity=".85"/>`).join('');
+    return pts+`<circle r="1.5" fill="#FFE890"/><line x1="0" y1="2" x2="0" y2="7" stroke="#9CC090" stroke-width="1.1" stroke-linecap="round"/>`;
+  },
+  leaf: (c='#9CC090') => `
+    <path d="M0,0 Q-5,-4 -4,-11 Q0,-13 0,-2Z" fill="${c}" opacity=".72"/>
+    <path d="M0,0 Q5,-4 4,-11 Q0,-13 0,-2Z" fill="${c}" opacity=".62"/>`,
+};
+
+/* ═══════════════════════════════════════════════════
+   COVER TULIP BED
+   Three large tulips of varying heights, in-flow SVG
+   ═══════════════════════════════════════════════════ */
+(function buildCoverBed() {
+  const W=300, H=210;
+  /* stem bases along the bottom, tulips grow up */
+  const tulips = [
+    /* x,   stemBase-y,  stemH,  p1,         p2,         p3        */
+    { x: 48,  y: H,    h: 155, p1:'#FEE8F2',p2:'#E8A0B8',p3:'#FFF5FA' },
+    { x: 152, y: H,    h: 195, p1:'#FEF0F8',p2:'#F5C8D8',p3:'#FFFFFF' },
+    { x: 256, y: H,    h: 165, p1:'#FDE8F2',p2:'#D4A0C0',p3:'#FFF0F8' },
+  ];
+
+  let svg = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg" overflow="visible">`;
+
+  /* scattered small flowers at ground level */
+  const smalls = [
+    {x:20,  y:H-8,  fn:()=>SMOL.forget('#A8C8F0'), a:-20, sc:.9},
+    {x:95,  y:H-5,  fn:()=>SMOL.cherry('#FFB8D0'), a:8,   sc:.85},
+    {x:115, y:H-10, fn:()=>SMOL.lavender('#C8A0E0'),a:-12, sc:.9},
+    {x:190, y:H-6,  fn:()=>SMOL.daisy('#FFF9E0'),  a:5,   sc:.88},
+    {x:208, y:H-10, fn:()=>SMOL.rosebud(),         a:-8,  sc:.85},
+    {x:275, y:H-8,  fn:()=>SMOL.plum('#E0B0F0'),   a:15,  sc:.9},
+  ];
+  smalls.forEach(s => {
+    svg += `<g transform="translate(${s.x},${s.y}) rotate(${s.a}) scale(${s.sc})">${s.fn()}</g>`;
+  });
+
+  /* leaves at base */
+  const leaves = [
+    {x:35, y:H-2, a:-35},
+    {x:75, y:H-4, a:20},
+    {x:130,y:H-3, a:-15},
+    {x:175,y:H-4, a:18},
+    {x:225,y:H-3, a:-20},
+    {x:265,y:H-2, a:30},
+  ];
+  leaves.forEach(l => {
+    svg += `<g transform="translate(${l.x},${l.y}) rotate(${l.a}) scale(1.3)">${SMOL.leaf()}</g>`;
+  });
+
+  /* three main tulips */
+  tulips.forEach(t => {
+    svg += `<g transform="translate(${t.x},${t.y})">${drawTulip(t.h,t.p1,t.p2,t.p3)}</g>`;
+  });
+
+  /* ground line */
+  svg += `<path d="M0,${H} Q150,${H-6} 300,${H}" stroke="#C8DCC0" stroke-width="1.5" fill="none" opacity=".45"/>`;
+  svg += `</svg>`;
+
+  document.getElementById('cover-tulip-bed').innerHTML = svg;
+})();
+
+/* ═══════════════════════════════════════════════════
+   CLOSING TULIPS
+   ═══════════════════════════════════════════════════ */
+(function buildClosingTulips() {
+  const W=260, H=160;
+  const tulips = [
+    {x:52,  y:H, h:130, p1:'#FDE8F2',p2:'#E0A0C0',p3:'#FFF0F8'},
+    {x:130, y:H, h:155, p1:'#FEE8F2',p2:'#F5C8D8',p3:'#FFFFFF'},
+    {x:210, y:H, h:135, p1:'#FEF0F8',p2:'#D4A0C0',p3:'#FFF5FA'},
+  ];
+
+  let svg = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg" overflow="visible">`;
+  [{x:20,y:H-5,fn:()=>SMOL.lavender(),a:-18,sc:.85},{x:82,y:H-5,fn:()=>SMOL.cherry(),a:10,sc:.8},{x:175,y:H-5,fn:()=>SMOL.daisy(),a:-5,sc:.85},{x:240,y:H-5,fn:()=>SMOL.forget(),a:12,sc:.8}].forEach(s=>{
+    svg+=`<g transform="translate(${s.x},${s.y}) rotate(${s.a}) scale(${s.sc})">${s.fn()}</g>`;
+  });
+  [{x:38,y:H-2,a:-30},{x:90,y:H-3,a:15},{x:168,y:H-3,a:-18},{x:222,y:H-2,a:25}].forEach(l=>{
+    svg+=`<g transform="translate(${l.x},${l.y}) rotate(${l.a}) scale(1.2)">${SMOL.leaf()}</g>`;
+  });
+  tulips.forEach(t=>{svg+=`<g transform="translate(${t.x},${t.y})">${drawTulip(t.h,t.p1,t.p2,t.p3)}</g>`;});
+  svg+=`<path d="M0,${H} Q130,${H-5} 260,${H}" stroke="#C8DCC0" stroke-width="1.3" fill="none" opacity=".4"/>`;
+  svg+=`</svg>`;
+  document.getElementById('closing-tulip-top').innerHTML = svg;
+})();
+
+/* ═══════════════════════════════════════════════════
+   NATURAL GARLAND BORDER
+   Corner clusters + mid accents + leaf scatters
+   ═══════════════════════════════════════════════════ */
+
+/* flower drawing functions pool for garland */
+const GPOOL = [
+  ()=>SMOL.cherry('#FFB8D0'),
+  ()=>SMOL.daisy('#FFF9E0'),
+  ()=>SMOL.rosebud(),
+  ()=>SMOL.lavender(),
+  ()=>SMOL.plum(),
+  ()=>SMOL.forget('#A8D0F8'),
+  ()=>SMOL.cherry('#FFD0E0'),
+  ()=>SMOL.rosebud('#C06882','#F0A8C4'),
+];
+
+function buildGarland(W, H, idx) {
+  const PAD = 20;
+  const R   = 22;
+  const x0=-PAD, y0=-PAD, x1=W+PAD, y1=H+PAD;
+
+  /* organic vine — slightly wavy rounded rect */
+  const vine = [
+    `M${x0+R},${y0}`,
+    `C${x0+R+(x1-x0-2*R)*.33},${y0-3} ${x0+R+(x1-x0-2*R)*.67},${y0+2} ${x1-R},${y0}`,
+    `Q${x1},${y0} ${x1},${y0+R}`,
+    `C${x1+3},${y0+R+(y1-y0-2*R)*.4} ${x1-2},${y0+R+(y1-y0-2*R)*.7} ${x1},${y1-R}`,
+    `Q${x1},${y1} ${x1-R},${y1}`,
+    `C${x1-R-(x1-x0-2*R)*.33},${y1+3} ${x0+R+(x1-x0-2*R)*.3},${y1-2} ${x0+R},${y1}`,
+    `Q${x0},${y1} ${x0},${y1-R}`,
+    `C${x0-3},${y0+R+(y1-y0-2*R)*.6} ${x0+2},${y0+R+(y1-y0-2*R)*.3} ${x0},${y0+R}`,
+    `Q${x0},${y0} ${x0+R},${y0}`,
+  ].join(' ');
+
+  let out = `<path d="${vine}" stroke="#C8D8B8" stroke-width="1.3" fill="none" opacity=".55"/>`;
+
+  /* corner cluster helper */
+  function corner(cx, cy, rotAngles, fIdx) {
+    return rotAngles.map((a, i) => {
+      const fn = GPOOL[(idx * 4 + fIdx * 3 + i) % GPOOL.length];
+      /* offset position slightly along the outward direction */
+      const rad = (a - 90) * Math.PI / 180;
+      const ox = Math.cos(rad) * 10;
+      const oy = Math.sin(rad) * 10;
+      const sc = [1.05, 0.82, 0.88][i] || 0.85;
+      return `<g transform="translate(${(cx+ox).toFixed(1)},${(cy+oy).toFixed(1)}) rotate(${a}) scale(${sc})">${fn()}</g>`;
+    }).join('') +
+    /* leaf accent */
+    `<g transform="translate(${cx+12},${cy+6}) rotate(${rotAngles[1]+30}) scale(.7)">${SMOL.leaf()}</g>`;
+  }
+
+  /* four corners: angles = [outward-diagonal, outward-edge1, outward-edge2] */
+  out += corner(x0, y0, [-45, 0, -90],  0); /* top-left */
+  out += corner(x1, y0, [ 45, 0,  90],  1); /* top-right */
+  out += corner(x1, y1, [135,90, 180],  2); /* bot-right */
+  out += corner(x0, y1, [225,180,270],  3); /* bot-left */
+
+  /* mid-edge accents */
+  const mx = (x0+x1)/2, my = (y0+y1)/2;
+  const mFn = () => GPOOL[(idx*7+1) % GPOOL.length]();
+  const mFn2= () => GPOOL[(idx*7+4) % GPOOL.length]();
+  out += `<g transform="translate(${mx},${y0}) rotate(0)  scale(.88)">${mFn()}</g>`;
+  out += `<g transform="translate(${mx},${y1}) rotate(180) scale(.88)">${mFn2()}</g>`;
+  if (H > 90) {
+    out += `<g transform="translate(${x0},${my}) rotate(270) scale(.82)">${GPOOL[(idx*5+2)%GPOOL.length]()}</g>`;
+    out += `<g transform="translate(${x1},${my}) rotate(90)  scale(.82)">${GPOOL[(idx*5+6)%GPOOL.length]()}</g>`;
+  }
+
+  /* scattered leaves along edges */
+  const EW = x1-x0-2*R;
+  const EH = y1-y0-2*R;
+  [
+    {x:x0+R+EW*.22, y:y0, a:8},
+    {x:x0+R+EW*.78, y:y0, a:-6},
+    {x:x0+R+EW*.38, y:y1, a:173},
+    {x:x0+R+EW*.62, y:y1, a:186},
+    ...(H>100?[
+      {x:x0, y:y0+R+EH*.28, a:282},
+      {x:x1, y:y0+R+EH*.72, a:78},
+    ]:[])
+  ].forEach(l => {
+    out += `<g transform="translate(${l.x.toFixed(1)},${l.y.toFixed(1)}) rotate(${l.a}) scale(.68)">${SMOL.leaf()}</g>`;
+  });
+
+  /* small tulips at top mid area of border */
+  const miniH = 16;
+  [-28,0,28].forEach((ox, i) => {
+    const oy = i===1 ? -2 : 0;
+    const ph = miniH * (i===1 ? 1.25 : 1);
+    out += `<g transform="translate(${(mx+ox).toFixed(1)},${y0+6+oy})">${drawTulip(ph,'#FEE8F2','#E8A0B8','#FFF5FA','#9CC090','#A8CC98')}</g>`;
+  });
+  [-28,0,28].forEach((ox, i) => {
+    const ph = miniH * (i===1 ? 1.2 : 0.95);
+    out += `<g transform="translate(${(mx+ox).toFixed(1)},${y1-4}) scale(1,-1)">${drawTulip(ph,'#FEE8F2','#E8A0B8','#FFF5FA','#9CC090','#A8CC98')}</g>`;
+  });
+
+  return out;
+}
+
+/* ═══════════════════════════════════════════════════
+   CARD PARAGRAPHS
+   ═══════════════════════════════════════════════════ */
+const paragraphs = [
+  `Ngga kerasa ya, sekarang kamu sudah sampai di usia 22 tahun. Rasanya baru kemarin kita melewati hari-hari yang penuh cerita, dan sekarang aku bisa melihat sejauh apa kamu sudah bertumbuh menjadi pribadi yang luar biasa. Di hari spesial ini, aku cuma ingin kamu tahu kalau aku bangga banget sama kamu.`,
+  `Setahun terakhir ini bukan tahun yang mudah buat kamu. Aku liat sendiri bagaimana kamu berjuang melewati banyak hal, mulai dari KKN, harus beradaptasi dengan lingkungan baru, sampai merantau untuk magang seorang diri. Banyak capek yang mungkin ngga selalu bisa kamu ceritakan, banyak sedih yang mungkin kamu simpan sendiri, dan banyak tekanan yang harus kamu hadapi setiap hari. Tapi di tengah semua itu, kamu tetap bertahan, tetap berjalan, dan tetap berusaha memberikan yang terbaik. Terima kasih karena sudah sekuat itu.`,
+  `Aku juga ingin berterima kasih karena selama setahun ini kita sudah melewati banyak hal bersama. Ada hari-hari yang penuh tawa, ada hari-hari yang penuh air mata, ada saat kita baik-baik saja, ada juga saat kita harus menghadapi masalah dan kesalahpahaman. Tapi pada akhirnya kita masih ada di sini. Terima kasih karena sudah mau bertahan, terima kasih karena sudah mau menerima aku lagi, dan terima kasih karena sudah memilih untuk tetap berjalan bersamaku sampai hari ini.`,
+  `Terima kasih juga karena selama ini kamu selalu menjadi orang yang ngga pernah lelah mendukung aku. Dari hal-hal kecil sampai hal-hal yang paling berat, kamu selalu ada. Kamu selalu jadi tempat aku bercerita, tempat aku mengeluh, tempat aku mencari semangat ketika semuanya terasa berat. Mungkin aku ngga selalu pandai menunjukkan rasa terima kasihku, tapi percayalah, aku sangat menghargai semua perhatian, kesabaran, dan kasih sayang yang kamu berikan setiap hari.`,
+  `Di usia yang baru ini, aku berdoa semoga semua hal baik datang menghampirimu. Semoga kamu selalu diberi kesehatan, kebahagiaan, ketenangan hati, dan kekuatan untuk menghadapi apa pun yang ada di depan. Semoga semua usaha dan kerja kerasmu selama ini membuahkan hasil yang terbaik. Semoga skripsimu diberikan kelancaran sampai selesai, dipermudah setiap prosesnya, dipertemukan dengan orang-orang yang membantu, dan diberikan hasil yang memuaskan sesuai harapanmu. Semoga hari ini, saat kamu mengambil data skripsi, semuanya berjalan lancar tanpa hambatan, mendapatkan data yang kamu butuhkan, dan menjadi langkah besar menuju kelulusanmu nanti. Aamiin.`,
+  `Aku tahu perjalananmu masih panjang, dan mungkin ke depan masih akan ada banyak tantangan yang harus kamu hadapi. Tapi aku harap kamu ngga pernah lupa bahwa kamu adalah orang yang hebat. Kamu sudah berhasil melewati begitu banyak hal yang dulu mungkin terasa mustahil. Jadi untuk apa pun yang sedang dan akan kamu perjuangkan, tetap percaya pada dirimu sendiri, karena aku percaya kamu pasti bisa.`,
+  `Sekali lagi, selamat ulang tahun, cintaku. Terima kasih sudah hadir dan membawa begitu banyak kebahagiaan dalam hidupku. Terima kasih untuk semua tawa, perhatian, pengertian, dan cinta yang selalu kamu berikan. Aku berharap di usia 22 ini kamu mendapatkan lebih banyak alasan untuk tersenyum, lebih banyak mimpi yang terwujud, dan lebih banyak kebahagiaan yang pantas kamu dapatkan.`,
+  `Aku sayang kamu, hari ini, besok, dan seterusnya. Semoga hubungan kita selalu diberikan jalan yang baik, dijauhkan dari hal-hal yang buruk, diberikan kesabaran untuk saling memahami, dan diberikan kesempatan untuk terus tumbuh bersama menjadi versi terbaik dari diri kita masing-masing. Semoga apa yang sedang kita perjuangkan sekarang bisa membawa kita ke masa depan yang sama, dengan cerita yang lebih indah lagi.`
+];
+
+const container = document.getElementById('cards-container');
+paragraphs.forEach((text, i) => {
+  const cls = i % 2 === 0 ? 'card-a' : 'card-b';
+  const sec = document.createElement('section');
+  sec.className = 'para-section';
+  sec.innerHTML = `
+    <div class="card-wrap">
+      <div class="card ${cls}" data-card>
+        <p class="card-text">${text}</p>
+      </div>
+      <div class="garland-wrap">
+        <svg class="garland-svg" xmlns="http://www.w3.org/2000/svg" overflow="visible"></svg>
+      </div>
+    </div>`;
+  container.appendChild(sec);
+});
+
+/* ═══════════════════════════════════════════════════
+   RENDER GARLANDS (measure + inject)
+   ═══════════════════════════════════════════════════ */
+function renderGarlands() {
+  document.querySelectorAll('.card-wrap').forEach((wrap, idx) => {
+    const card = wrap.querySelector('.card');
+    const svg  = wrap.querySelector('.garland-svg');
+    if (!card || !svg) return;
+    const W = card.offsetWidth, H = card.offsetHeight;
+    const PAD = 20;
+    svg.style.left = `-${PAD}px`;
+    svg.style.top  = `-${PAD}px`;
+    svg.setAttribute('width',  W+PAD*2);
+    svg.setAttribute('height', H+PAD*2);
+    svg.setAttribute('viewBox',`0 0 ${W+PAD*2} ${H+PAD*2}`);
+    svg.innerHTML = `<g transform="translate(${PAD},${PAD})">${buildGarland(W,H,idx)}</g>`;
+  });
+}
+window.addEventListener('load', renderGarlands);
+window.addEventListener('resize', renderGarlands);
+setTimeout(renderGarlands, 200);
+setTimeout(renderGarlands, 700);
+
+/* ═══════════════════════════════════════════════════
+   SCROLL REVEAL
+   ═══════════════════════════════════════════════════ */
+const cObs = new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting) { setTimeout(()=>e.target.classList.add('in'),40); cObs.unobserve(e.target); } });
+}, {threshold:.08});
+document.querySelectorAll('[data-card]').forEach(c=>cObs.observe(c));
+
+const clObs = new IntersectionObserver(es => {
+  es.forEach(e=>{ if(e.isIntersecting){e.target.classList.add('in');clObs.unobserve(e.target);} });
+},{threshold:.1});
+const cl = document.querySelector('[data-closing]');
+if(cl) clObs.observe(cl);
+
+/* PROGRESS */
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement.scrollHeight-innerHeight;
+  document.getElementById('progress').style.width=(h>0?scrollY/h*100:0)+'%';
+},{passive:true});
+
+/* ═══════════════════════════════════════════════════
+   CANVAS — petals + flower shapes
+   ═══════════════════════════════════════════════════ */
+(function(){
+  const cv=document.getElementById('pcanvas'),ctx=cv.getContext('2d');
+  let W,H;
+  const resize=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight;};
+  resize();window.addEventListener('resize',resize,{passive:true});
+
+  const COLS=['#F5C8D8','#E8A0B8','#FFDDE8','#FFB8CC','#DDB0E8','#C8E0F8','#FFFBE8','#B8D4B0','#FFD878','#F0C0D8'];
+
+  class P {
+    reset(){
+      this.x=Math.random()*W; this.y=-20;
+      this.sz=2.5+Math.random()*5.5;
+      this.spd=.35+Math.random()*.7;
+      this.dr=(Math.random()-.5)*.5;
+      this.rot=Math.random()*Math.PI*2;
+      this.rs=(Math.random()-.5)*.025;
+      this.col=COLS[Math.floor(Math.random()*COLS.length)];
+      this.al=.4+Math.random()*.45;
+      this.t=['petal','oval','heart','tiny5'][Math.floor(Math.random()*4)];
+    }
+    constructor(){this.reset();this.y=Math.random()*H;}
+    tick(){this.y+=this.spd;this.x+=this.dr;this.rot+=this.rs;if(this.y>H+20)this.reset();}
+    draw(){
+      ctx.save();ctx.translate(this.x,this.y);ctx.rotate(this.rot);
+      ctx.globalAlpha=this.al;ctx.fillStyle=this.col;
+      const s=this.sz;
+      if(this.t==='petal'){ctx.beginPath();ctx.moveTo(0,-s);ctx.bezierCurveTo(s*.6,-s*.5,s*.6,s*.5,0,s);ctx.bezierCurveTo(-s*.6,s*.5,-s*.6,-s*.5,0,-s);ctx.fill();}
+      else if(this.t==='oval'){ctx.beginPath();ctx.ellipse(0,0,s*.5,s,0,0,Math.PI*2);ctx.fill();}
+      else if(this.t==='heart'){ctx.beginPath();ctx.moveTo(0,s*.4);ctx.bezierCurveTo(-s,0,-s,-s*.8,0,-s*.5);ctx.bezierCurveTo(s,-s*.8,s,0,0,s*.4);ctx.fill();}
+      else{for(let k=0;k<5;k++){const a=k*2*Math.PI/5;ctx.beginPath();ctx.ellipse(Math.cos(a)*s*.6,Math.sin(a)*s*.6,s*.3,s*.55,a,0,Math.PI*2);ctx.fill();}ctx.fillStyle='#FFE090';ctx.beginPath();ctx.arc(0,0,s*.28,0,Math.PI*2);ctx.fill();}
+      ctx.restore();
+    }
+  }
+
+  const pts=Array.from({length:90},()=>new P());
+  const loop=()=>{ctx.clearRect(0,0,W,H);pts.forEach(p=>{p.tick();p.draw();});requestAnimationFrame(loop);};
+  loop();
+})();
+
+/* TOUCH RIPPLE */
+const rs=document.createElement('style');
+rs.textContent=`@keyframes rA{from{transform:scale(.3);opacity:1}to{transform:scale(2.6);opacity:0}}`;
+document.head.appendChild(rs);
+document.addEventListener('touchstart',e=>{
+  const t=e.touches[0],r=document.createElement('div');
+  r.style.cssText=`position:fixed;left:${t.clientX-20}px;top:${t.clientY-20}px;width:40px;height:40px;border-radius:50%;background:rgba(232,160,184,.25);pointer-events:none;z-index:9998;animation:rA .6s ease-out forwards`;
+  document.body.appendChild(r);setTimeout(()=>r.remove(),700);
+},{passive:true});
+
+
+/* SUBTLE MUSIC START */
+const music = document.getElementById('bg-music');
+
+function startMusic(){
+  if(music){
+    music.volume = 0;
+    music.play().then(()=>{
+      let vol = 0;
+      const fade = setInterval(()=>{
+        vol += 0.02;
+        if(vol >= 0.35){
+          vol = 0.35;
+          clearInterval(fade);
+        }
+        music.volume = vol;
+      },120);
+    }).catch(()=>{});
+  }
+  document.removeEventListener('click', startMusic);
+  document.removeEventListener('scroll', startMusic);
+  document.removeEventListener('touchstart', startMusic);
+}
+
+
+const musicBtn = document.getElementById('music-btn');
+
+musicBtn.addEventListener('click', () => {
+  if (music.paused) {
+    music.volume = 0.35;
+    music.play();
+    musicBtn.classList.add('playing');
+    musicBtn.innerHTML = '<span class="music-icon">⏸️</span><span class="music-text">Pause Music</span>';
+  } else {
+    music.pause();
+    musicBtn.classList.remove('playing');
+    musicBtn.innerHTML = '<span class="music-icon">🎵</span><span class="music-text">Play Music</span>';
+  }
+});
+
+</script>
+</body>
+</html>
